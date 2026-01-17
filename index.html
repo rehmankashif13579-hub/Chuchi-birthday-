@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Rehman | Ultimate Birthday Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  height:100vh;
+  background: radial-gradient(circle at top,#1b2735,#090a0f);
+  font-family:'Poppins',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+.star{position:fixed;width:2px;height:2px;background:white;opacity:.8;animation:twinkle 4s infinite;}
+@keyframes twinkle{50%{opacity:.2}}
+.heart{position:fixed;bottom:-20px;font-size:18px;animation:float 10s linear infinite;opacity:.7;}
+@keyframes float{to{transform:translateY(-130vh)}}
+.lock-box{position:fixed;inset:0;background:#111;display:flex;align-items:center;justify-content:center;z-index:20;border-radius:20px;text-align:center;padding:30px;}
+.lock-box input{padding:10px;border-radius:10px;border:none;margin-top:10px;text-align:center;}
+.lock-box button{margin-top:15px;padding:12px 25px;border:none;border-radius:30px;background:linear-gradient(45deg,#ff9a9e,#fad0c4);font-weight:600;cursor:pointer;transition:.4s;}
+.lock-box button:hover{transform:scale(1.08);}
+.card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-radius:30px;padding:35px;width:90%;max-width:500px;text-align:center;box-shadow:0 0 60px rgba(255,255,255,.25);}
+.card h1{font-family:'Playfair Display',serif;font-size:36px;}
+.card h2{font-weight:300;font-size:20px;margin-top:5px;}
+.age{margin:20px auto;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:40px;animation:pulse 2s infinite;}
+@keyframes pulse{50%{box-shadow:0 0 35px rgba(255,255,255,.9)}}
+#surprise{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:15;}
+.surprise-box{background:linear-gradient(135deg,#ffe259,#ffa751);color:black;border-radius:25px;padding:30px;text-align:center;animation:fade 1s;}
+@keyframes fade{from{opacity:0;transform:scale(.8)} to{opacity:1;transform:scale(1)}}
+.balloon{position:absolute;width:40px;height:60px;border-radius:50%;animation:fly 6s linear infinite;}
+@keyframes fly{to{transform:translateY(-120vh)}}
+.cake{position:relative;margin:20px auto;width:150px;height:150px;}
+.cake div{width:150px;height:50px;background:#ff4da6;border-radius:15px 15px 0 0;position:absolute;bottom:0;}
+.candle{width:10px;height:30px;background:yellow;position:absolute;left:50%;top:-30px;margin-left:-5px;border-radius:5px;}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c9c6a2c89.mp3" type="audio/mp3">
+</audio>
+
+<!-- Auto Voice Wish -->
+<audio id="voiceWish">
+<source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script>
+// stars
+for(let i=0;i<120;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(s);
+}
+// hearts
+const icons=["💖","✨","💫","🎈","💗"];
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+// balloons hidden initially
+let balloons=[];
+for(let i=0;i<15;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.background=["#ff4da6","#ffd11a","#33ccff","#99ff66","#ff6666"][Math.floor(Math.random()*5)];
+  b.style.left=Math.random()*100+"vw";
+  b.style.bottom="-60px";
+  b.style.display="none";
+  document.body.appendChild(b);
+  balloons.push(b);
+}
+</script>
+
+<!-- Lock Screen -->
+<div class="lock-box" id="lock">
+<h3>🔐 Ayesha’s Magical Birthday</h3>
+<p>Enter Password</p>
+<input type="password" id="pass" placeholder="Hint: Her Name">
+<br>
+<button onclick="unlock()">Enter ✨</button>
+</div>
+
+<!-- Main Card -->
+<div class="card" id="card" style="display:none;">
+<h1>Ayesha Rehman</h1>
+<h2>19 • The Magical Chapter 🌙</h2>
+<div class="age">19</div>
+<div class="cake">
+  <div></div>
+  <div class="candle"></div>
+</div>
+<p>Happy Birthday Ayesha! Tumhari muskurahat duniya ko roshan kare 💖</p>
+<button onclick="openSurprise()">🎂 Cut the Cake</button>
+</div>
+
+<!-- Surprise Box -->
+<div id="surprise">
+<div class="surprise-box">
+<h3>🎉 Happy Birthday Ayesha! 🎉</h3>
+<p>May your day be full of love, joy, and endless smiles 🌸💫</p>
+<p style="margin-top:10px;">Andy says: "Oye Ayesha! Tum itni badi ho gayi ho, ab mujhe treat do warna main cake khud khaa loonga 😄"</p>
+<p>Fun Joke: Tumhari smile se zyada sweet aur kuch nahi 😋</p>
+<p>Urdu Poetry: “Khushiyon ka pal, muskaan ka rang, Ayesha ki duniya mein ho har sang”</p>
+<button onclick="closeSurprise()">Close</button>
+</div>
+</div>
+
+<script>
+function unlock(){
+  if(pass.value.toLowerCase()=="ayesha"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("card").style.display="block";
+    music.play();
+    voiceWish.play();
+  } else alert("Wrong password 💔");
+}
+
+function openSurprise(){
+  document.getElementById("surprise").style.display="flex";
+  confetti();
+  showBalloons();
+}
+
+// confetti
+function confetti(){
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.style.position="fixed";
+    c.style.width="8px";
+    c.style.height="8px";
+    c.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.animation="fall 3s linear";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// balloons fly
+function showBalloons(){
+  balloons.forEach(b=>{
+    b.style.display="block";
+    b.style.animationDuration=(5+Math.random()*3)+"s";
+  });
+}
+
+function closeSurprise(){
+  document.getElementById("surprise").style.display="none";
+}
+</script>
+
+<style>
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+</style>
+
+</body>
+</html>
